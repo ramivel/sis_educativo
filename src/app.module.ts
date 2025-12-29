@@ -7,24 +7,28 @@ import { EstudiantesModule } from './estudiantes/estudiantes.module';
 import { MateriasModule } from './materias/materias.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
 import { AuthModule } from './auth/auth.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: process.env.POSTGRES_HOST,
-      port: parseInt(process.env.POSTGRES_PORT!),
-      username: process.env.POSTGRES_NAME,
-      password: process.env.POSTGRES_PASSWORD,
-      database: process.env.POSTGRES_DATABASE,
+      host: process.env.DB_HOST,
+      port: parseInt(process.env.DB_PORT!),
+      username: process.env.DB_USERNAME,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME,
       autoLoadEntities: true,
       synchronize: true,
-      ssl: process.env.POSTGRES_SSL === "true",
+      ssl: process.env.DB_SSL === "true",
       extra: {
         ssl:
-        process.env.POSTGRES_SSL === "true"
+        process.env.DB_SSL === "true"
         ?{
-          rejectUnathorized:false
+          rejectUnauthorized:false
         }
         :null,
       }
